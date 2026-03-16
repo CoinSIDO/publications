@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>예방접종 일정표 · 2026.03.13 출생</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --teal-mid: #1D9E75;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --red: #A32D2D;
+    --red-light: #FCEBEB;
+    --gray: #5F5E5A;
+    --gray-light: #F1EFE8;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --bg: #f7f7f5;
+    --card: #ffffff;
+    --text: #2C2C2A;
+    --subtext: #888780;
+    --border: rgba(0,0,0,0.08);
+  }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0 auto;
+    padding-bottom: 3rem;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--teal);
+    padding: 1.4rem 1.2rem 1.2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header h1 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.3px;
+  }
+  .header p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    margin-top: 2px;
+  }
+
+  /* NOTICE BANNER */
+  .notice {
+    background: var(--amber-light);
+    border-left: 3px solid var(--amber);
+    margin: 1rem 1rem 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 12.5px;
+    color: #633806;
+    line-height: 1.6;
+  }
+
+  /* POLICY BADGES */
+  .policy-row {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem 1rem 0;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .badge-new { background: var(--teal-light); color: var(--teal); }
+  .badge-update { background: var(--blue-light); color: var(--blue); }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--subtext);
+    padding: 1.4rem 1rem 0.4rem;
+  }
+
+  /* TIMELINE CARDS */
+  .card {
+    background: var(--card);
+    margin: 0 1rem 0.6rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .card-header:active { background: var(--gray-light); }
+
+  .dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .dot-teal { background: var(--teal-light); color: var(--teal); }
+  .dot-blue { background: var(--blue-light); color: var(--blue); }
+  .dot-amber { background: var(--amber-light); color: var(--amber); }
+  .dot-purple { background: var(--purple-light); color: var(--purple); }
+  .dot-red { background: var(--red-light); color: var(--red); }
+
+  .card-title { flex: 1; }
+  .card-title strong { font-size: 14px; font-weight: 700; display: block; }
+  .card-title span { font-size: 12px; color: var(--subtext); }
+
+  .chevron {
+    width: 18px; height: 18px;
+    color: var(--subtext);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .open .chevron { transform: rotate(180deg); }
+
+  .card-body {
+    display: none;
+    padding: 0 1rem 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .card-body.show { display: block; }
+
+  /* VACCINE LIST */
+  .vax-list { list-style: none; padding: 0.6rem 0 0; }
+  .vax-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .vax-item:last-child { border-bottom: none; }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .tag-free { background: var(--teal-light); color: var(--teal); }
+  .tag-paid { background: var(--red-light); color: var(--red); }
+
+  .vax-info { flex: 1; }
+  .vax-name { font-weight: 500; color: var(--text); }
+  .vax-note { font-size: 12px; color: var(--subtext); margin-top: 1px; }
+
+  /* NOTES inside card */
+  .note-box {
+    background: var(--gray-light);
+    border-radius: 8px;
+    padding: 0.7rem 0.85rem;
+    margin-top: 0.75rem;
+    font-size: 12.5px;
+    color: #444441;
+    line-height: 1.7;
+  }
+  .note-box strong { color: var(--teal); }
+
+  /* ALERT BOX */
+  .alert-box {
+    background: var(--amber-light);
+    border-radius: 8px;
+    padding: 0.7rem 0.85rem;
+    margin-top: 0.75rem;
+    font-size: 12.5px;
+    color: #633806;
+    line-height: 1.7;
+  }
+
+  /* INFO GRID — 2 columns */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin: 0 1rem 0.6rem;
+  }
+  .info-tile {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+  }
+  .info-tile .tile-label { font-size: 11px; color: var(--subtext); margin-bottom: 2px; }
+  .info-tile .tile-val { font-size: 13.5px; font-weight: 500; }
+
+  /* TIPS SECTION */
+  .tips-card {
+    background: var(--card);
+    margin: 0 1rem 0.6rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 1rem;
+  }
+  .tip-row {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .tip-row:last-child { border-bottom: none; }
+  .tip-icon {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    background: var(--teal-light);
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--subtext);
+    padding: 1rem 1rem 0;
+  }
+  .footer a { color: var(--teal); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>예방접종 일정표</h1>
+  <p>출생일: 2026년 3월 13일 · 질병관리청(KDCA) 기준</p>
+</div>
+
+<div class="notice">
+  ⚠️ 이 일정은 표준 일정 기준입니다. 실제 접종일은 아이 건강 상태에 따라 조정될 수 있으니 담당 의사와 상담하세요.
+</div>
+
+<div class="policy-row">
+  <span class="badge badge-new">로타바이러스 2023년 무료화</span>
+  <span class="badge badge-update">6가 혼합백신 2025년 도입</span>
+  <span class="badge badge-update">PCV20 2025년 추가</span>
+</div>
+
+<p class="section-label">출생 ~ 생후 1개월</p>
+
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="dot dot-teal">출생<br>당일</div>
+    <div class="card-title">
+      <strong>출생 당일</strong>
+      <span>2026년 3월 13일</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body show">
+    <ul class="vax-list">
+      <li class="vax-item">
+        <span class="tag tag-free">무료</span>
+        <div class="vax-info">
+          <div class="vax-name">HepB — B형간염 1차</div>
+          <div class="vax-note">HBsAg 양성 산모: 12시간 이내 HBIG + HepB 동시 접종</div>
+        </div>
+      </li>
+      <li class="vax-item">
+        <span class="tag tag-free">무료</span>
+        <div class="vax-info">
+          <div class="vax-name">BCG (피내용) — 결핵, 1회</div>
+          <div class="vax-note">생후 4주(4월 10일) 이내 필수 완료</div>
+        </div>
+      </li>
+    </ul>
+    <div class="note-box">
+      <strong>BCG 경피용(도장)</strong>은 NIP 미포함으로 약 7만 원 유료. 예방 효과는 동일하나 피내용이 WHO 권장 표준입니다. 많은 기관이 예약제를 운영하므로 퇴원 직후 예약 권장.
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="dot dot-teal">1개월</div>
+    <div class="card-title">
+      <strong>생후 1개월</strong>
+      <span>2026년 4월 13일</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <ul class="vax-list">
+      <li class="vax-item">
+        <span class="tag tag-free">무료</span>
+        <div class="vax-info">
+          <div class="vax-name">HepB — B형간염 2차</div>
+          <div class="vax-note">6가 혼합백신(헥사심) 선택 시 이 차수 불필요</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<p class="section-label">생후 2 · 4 · 6개월 — 핵심 집중 접종기</p>
+
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="dot dot-blue">2개월</div>
+    <div class="card-title">
+      <strong>생후 2개월</strong>
+      <span>2026년 5월 13일</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <ul class="vax-list">
+      <li class="vax-item">
+        <span class="tag tag-free">무료</span>
+        <div class="vax-info">
+          <div class="vax-name">DTaP 1차 — 디프테리아·파상풍·백일해</div>
+          <div class="vax-note">5가(DTaP-IPV-Hib) 또는 6가 혼합백신으로 대체 가능</div>
+        </div>
+      </li>
+      <li class="vax-item">
+        <span class="tag tag-free">무료</span>
+        <div class="vax-info">
+          <div class="vax-name">IPV 1차 — 폴리오(소아마비)</div>
+        </div>
+      </li>
+      <li class="vax-item">
+        <span class="tag tag-free">무료</span>
+        <div class="vax-info">
+          <div class="vax-name">Hib 1차 — b형헤모필루스인플루엔자</div>
+        </div>
+      </li>
+      <li class="vax-item">
+        <span class="tag tag-free">무료</span>
+        <div class="vax-info">
+          <div class="vax-name">PCV 1차 — 폐렴구균</div>
+          <div class="vax-note">2025년부터 PCV20(20가)도 선택 가능</div>
+        </div>
+      </li>
+      <li class="vax-item">
+        <span class="tag tag-free">무료</span>
+        <div class="vax-info">
+          <div class="vax-name">RV 1차 — 로타바이러스 (경구)</div>
+          <div class="vax-note">RV1(로타릭스) 2회 or RV5(로타텍) 3회 중 선택</div>
+        </div>
+      </li>
+    </ul>
+    <div class="alert-box">
+      ⏰ <strong>로타바이러스 1차 마감: 2026년 6월 26일</strong> (생후 15주 0일). 이 날짜를 넘기면 접종 불가합니다.
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="dot dot-blue">4개월</div>
+    <div class="card-title">
+      <strong>생후 4개월</strong>
+      <span>2026년 7월 13일</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <ul class="vax-list">
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">DTaP 2차</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">IPV 2차</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">Hib 2차</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">PCV 2차</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">RV 2차 — 로타바이러스 (경구)</div></div></li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="dot dot-blue">6개월</div>
+    <div class="card-title">
+      <strong>생후 6개월</strong>
+      <span>2026년 9월 13일</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <ul class="vax-list">
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">DTaP 3차</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">IPV 3차</div><div class="vax-note">18개월까지 가능</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">Hib 3차</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">PCV 3차</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">HepB 3차 — B형간염 완료</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">RV5 3차 — 로타바이러스 완료 (RV5 선택 시)</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">IIV — 인플루엔자 1차</div><div class="vax-note">첫 해 4주 간격 2회 접종 필수 / 매 절기(9~10월) 시작</div></div></li>
+    </ul>
+    <div class="alert-box">
+      ⏰ <strong>로타바이러스 전체 완료 마감: 2026년 11월 13일</strong> (생후 8개월 0일).
+    </div>
+  </div>
+</div>
+
+<p class="section-label">생후 12 ~ 18개월</p>
+
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="dot dot-amber">12개월</div>
+    <div class="card-title">
+      <strong>생후 12~15개월</strong>
+      <span>2027년 3월 ~ 6월</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <ul class="vax-list">
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">MMR 1차 — 홍역·유행성이하선염·풍진</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">VAR 1차 — 수두</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">Hib 4차 — 완료</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">PCV 4차 — 완료</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">HepA 1차 — A형간염</div><div class="vax-note">12~23개월 사이 시작, 2차는 1차 후 6개월 이상 경과 후</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">IJEV 1차 — 일본뇌염 사백신</div><div class="vax-note">2차는 1차 후 7~30일 내</div></div></li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="dot dot-amber">15~18개월</div>
+    <div class="card-title">
+      <strong>생후 15~18개월</strong>
+      <span>2027년 6월 ~ 9월</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <ul class="vax-list">
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">DTaP 4차 (추가접종)</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">HepA 2차 — A형간염 완료</div><div class="vax-note">1차 후 6개월 이상 경과 후 (2027년 9월 이후)</div></div></li>
+    </ul>
+  </div>
+</div>
+
+<p class="section-label">생후 24개월 이후</p>
+
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="dot dot-purple">24개월</div>
+    <div class="card-title">
+      <strong>생후 24개월</strong>
+      <span>2028년 3월 전후</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <ul class="vax-list">
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">IJEV 3차 — 일본뇌염</div><div class="vax-note">2차 후 약 11개월</div></div></li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="dot dot-purple">만 4~6세</div>
+    <div class="card-title">
+      <strong>만 4~6세</strong>
+      <span>2030 ~ 2032년</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <ul class="vax-list">
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">DTaP 5차 (추가접종)</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">IPV 4차 — 폴리오 완료</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">MMR 2차 — 완료</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">IJEV 4차 (만 6세)</div></div></li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="dot dot-red">만 11~12세</div>
+    <div class="card-title">
+      <strong>만 11~12세</strong>
+      <span>2037 ~ 2038년</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <ul class="vax-list">
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">Tdap / Td 1차 — 파상풍·디프테리아·백일해</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">HPV 1·2차 (만 12세, 여아·남아 모두 무료)</div><div class="vax-note">6개월 간격으로 2회. 2026년부터 남아 포함</div></div></li>
+      <li class="vax-item"><span class="tag tag-free">무료</span><div class="vax-info"><div class="vax-name">IJEV 5차 (만 12세) — 일본뇌염 완료</div></div></li>
+    </ul>
+  </div>
+</div>
+
+<p class="section-label">무료 vs 유료 요약</p>
+
+<div class="info-grid">
+  <div class="info-tile">
+    <div class="tile-label">국가필수 (무료)</div>
+    <div class="tile-val" style="color:var(--teal)">19종 감염병</div>
+  </div>
+  <div class="info-tile">
+    <div class="tile-label">비NIP (유료)</div>
+    <div class="tile-val" style="color:var(--red)">3종</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="dot dot-red">유료</div>
+    <div class="card-title">
+      <strong>유료(비NIP) 백신 3종</strong>
+      <span>전액 본인 부담</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <ul class="vax-list">
+      <li class="vax-item"><span class="tag tag-paid">유료</span><div class="vax-info"><div class="vax-name">BCG 경피용 (도장형)</div><div class="vax-note">약 7만 원. 피내용과 효과 동일</div></div></li>
+      <li class="vax-item"><span class="tag tag-paid">유료</span><div class="vax-info"><div class="vax-name">일본뇌염 이모젭 (약독화 생백신)</div><div class="vax-note">씨디제박스는 무료. 이모젭만 유료</div></div></li>
+      <li class="vax-item"><span class="tag tag-paid">유료</span><div class="vax-info"><div class="vax-name">HPV 9가 (가다실9)</div><div class="vax-note">2·4가만 무료. 9가는 유료</div></div></li>
+    </ul>
+  </div>
+</div>
+
+<p class="section-label">실용 정보</p>
+
+<div class="tips-card">
+  <div class="tip-row">
+    <div class="tip-icon">🌐</div>
+    <div style="font-size:13px"><strong>예방접종도우미</strong><br><span style="color:var(--subtext)">nip.kdca.go.kr — 생년월일 입력 시 개인별 일정 자동 생성</span></div>
+  </div>
+  <div class="tip-row">
+    <div class="tip-icon">📍</div>
+    <div style="font-size:13px"><strong>전국 어디서나 무료</strong><br><span style="color:var(--subtext)">주소지 무관, 전국 위탁의료기관 어디서나 가능</span></div>
+  </div>
+  <div class="tip-row">
+    <div class="tip-icon">⏱</div>
+    <div style="font-size:13px"><strong>접종 후 20~30분 관찰</strong><br><span style="color:var(--subtext)">이상반응 확인 후 귀가. 특히 초기 접종 시</span></div>
+  </div>
+  <div class="tip-row">
+    <div class="tip-icon">📋</div>
+    <div style="font-size:13px"><strong>지참 서류</strong><br><span style="color:var(--subtext)">보호자 신분증, 예방접종수첩 (또는 건강보험증)</span></div>
+  </div>
+  <div class="tip-row">
+    <div class="tip-icon">💉</div>
+    <div style="font-size:13px"><strong>6가 혼합백신 활용</strong><br><span style="color:var(--subtext)">DTaP+IPV+Hib+HepB를 한 번에. 주사 횟수 감소</span></div>
+  </div>
+  <div class="tip-row">
+    <div class="tip-icon">📅</div>
+    <div style="font-size:13px"><strong>BCG는 퇴원 직후 예약</strong><br><span style="color:var(--subtext)">많은 기관이 예약제 운영. 생후 4주 마감</span></div>
+  </div>
+</div>
+
+<div class="footer">
+  출처: 질병관리청 예방접종도우미 (nip.kdca.go.kr)<br>
+  <a href="https://nip.kdca.go.kr" target="_blank">최신 정보 확인하기 →</a>
+</div>
+
+<script>
+function toggle(header) {
+  const card = header.parentElement;
+  const body = card.querySelector('.card-body');
+  const isOpen = body.classList.contains('show');
+  body.classList.toggle('show', !isOpen);
+  header.classList.toggle('open', !isOpen);
+}
+</script>
+</body>
+</html>
